@@ -1,36 +1,153 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shiyun's Personal Website
+
+A modern, responsive personal website built with Next.js, TailwindCSS, and shadcn/ui. Designed for personal branding and documentation of my journey as a solo developer in a startup.
+
+## Features
+
+- **Modern Design**: Clean, minimalist aesthetic inspired by Huly's official website
+- **Dark Mode**: Default dark theme with subtle accents and contrast
+- **Responsive**: Mobile-first design that works on all devices
+- **Multi-page Layout**: Home, About, Blog, and Portfolio pages
+- **Blog System**: Markdown-based blog with easy content management
+- **SEO Optimized**: Meta tags, Open Graph, and Twitter Card support
+- **Custom Typography**: Playfair Display for headings, Inter for body text
+- **Smooth Animations**: Subtle micro-interactions and hover effects
+
+## Tech Stack
+
+- **Framework**: Next.js 14 with App Router
+- **Styling**: TailwindCSS with custom design system
+- **Components**: shadcn/ui for consistent, accessible components
+- **Typography**: Google Fonts (Playfair Display, Inter)
+- **Content**: Markdown files for blog posts
+- **Deployment**: Ready for Vercel, Netlify, or GitHub Pages
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd website
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                    # Next.js app directory
+│   ├── about/             # About page
+│   ├── blog/              # Blog pages
+│   │   └── [slug]/        # Individual blog posts
+│   ├── portfolio/         # Portfolio page
+│   ├── globals.css        # Global styles
+│   ├── layout.tsx         # Root layout
+│   └── page.tsx           # Home page
+├── components/            # React components
+│   ├── ui/               # shadcn/ui components
+│   ├── navigation.tsx    # Navigation component
+│   └── footer.tsx        # Footer component
+├── content/              # Content files
+│   └── blog/             # Markdown blog posts
+└── lib/                  # Utility functions
+    ├── blog.ts           # Blog utilities
+    └── utils.ts          # General utilities
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Customization
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Adding Blog Posts
 
-## Deploy on Vercel
+1. Create a new markdown file in `src/content/blog/`
+2. Add frontmatter with title, date, excerpt, and tags
+3. Write your content in markdown
+4. The post will automatically appear on the blog page
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Example blog post:
+```markdown
+---
+title: "My Blog Post"
+date: "2024-01-15"
+excerpt: "A brief description of the post"
+tags: ["tag1", "tag2"]
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Your blog post content here...
+```
+
+### Updating Personal Information
+
+- **About page**: Edit `src/app/about/page.tsx`
+- **Home page**: Edit `src/app/page.tsx`
+- **Portfolio**: Edit `src/app/portfolio/page.tsx`
+- **Contact links**: Update in `src/components/footer.tsx` and `src/app/about/page.tsx`
+
+### Styling
+
+- **Global styles**: Edit `src/app/globals.css`
+- **Design system**: Modify `tailwind.config.ts`
+- **Component styles**: Use Tailwind classes or create custom CSS
+
+## Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Deploy automatically
+
+### Netlify
+
+1. Build the project: `npm run build`
+2. Deploy the `out` folder to Netlify
+
+### GitHub Pages
+
+1. Update `next.config.ts` for static export
+2. Run `npm run build && npm run export`
+3. Deploy the `out` folder to GitHub Pages
+
+## SEO Configuration
+
+The website includes comprehensive SEO optimization:
+
+- Meta tags for all pages
+- Open Graph tags for social sharing
+- Twitter Card support
+- Structured data markup
+- Sitemap generation (can be added)
+
+## Performance
+
+- Optimized images and fonts
+- Lazy loading for components
+- Minimal JavaScript bundle
+- Fast loading times
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## Contact
+
+- **GitHub**: [@shiyun](https://github.com/shiyun)
+- **LinkedIn**: [shiyun](https://linkedin.com/in/shiyun)
+- **Website**: [shiyun.dev](https://shiyun.dev)
